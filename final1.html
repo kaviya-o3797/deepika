@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise 🎁</title>
+
+<style>
+body{
+    margin:0;
+    background: radial-gradient(circle at center, #1a002a, #000000);
+    color:white;
+    text-align:center;
+    font-family:cursive;
+    overflow:hidden;
+}
+
+/* 🌌 Stars */
+.stars, .stars2, .stars3{
+    position:fixed;
+    width:100%;
+    height:100%;
+}
+
+/* small stars */
+.stars::after{
+    content:"";
+    position:absolute;
+    width:1px;
+    height:1px;
+    background:white;
+    box-shadow:
+    10vw 20vh white, 30vw 80vh white, 70vw 40vh white,
+    90vw 10vh white, 50vw 60vh white, 80vw 90vh white,
+    20vw 50vh white, 60vw 30vh white, 40vw 70vh white;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* medium */
+.stars2::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:#b5a3ff;
+    box-shadow:
+    25vw 30vh, 65vw 80vh, 85vw 50vh,
+    45vw 10vh, 15vw 60vh, 95vw 20vh;
+    animation: twinkle 3s infinite alternate;
+}
+
+/* big */
+.stars3::after{
+    content:"";
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#fff;
+    box-shadow:
+    35vw 70vh, 55vw 20vh, 75vw 60vh;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* 🌠 shooting star */
+.shooting-star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    top:20%;
+    left:-100px;
+    box-shadow:0 0 15px white;
+    animation: shoot 5s linear infinite;
+}
+
+@keyframes shoot{
+    0%{transform: translate(0,0);}
+    100%{transform: translate(1200px,400px); opacity:0;}
+}
+
+/* content */
+.container{
+    position:relative;
+    z-index:1;
+    margin-top:120px;
+}
+
+.glow{
+    font-size:28px;
+    text-shadow:0 0 10px pink,0 0 20px purple,0 0 40px white;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body onclick="startExperience()">
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+<div class="shooting-star"></div>
+
+<div class="container">
+
+<h2 id="mainText" class="glow">Tap to start 🎧</h2>
+
+<audio id="audio" class="hidden">
+    <source src="kav.mp4" type="audio/mp4">
+</audio>
+
+<!-- ✅ FIXED VIDEO 1 -->
+<video id="video1" width="320" controls class="hidden">
+    <source src="karthika.mp4" type="video/mp4">
+</video>
+
+<!-- ✅ FIXED VIDEO 2 -->
+<video id="video2" width="320" controls class="hidden" onended="showFinal()">
+    <source src="her.mp4" type="video/mp4">
+</video>
+
+<h2 id="finalText" class="glow hidden">
+    ONCE AGAIN HAPPY BIRTHDAY DEEPIKA 🎂💖 <br>
+    WE ARE ALWAYS WITH YOU 💖 MISS YOU LOT 💝
+</h2>
+
+</div>
+
+<script>
+let text = document.getElementById("mainText");
+let audio = document.getElementById("audio");
+let video1 = document.getElementById("video1");
+let video2 = document.getElementById("video2");
+let finalText = document.getElementById("finalText");
+
+function startExperience(){
+
+    document.body.onclick = null;
+
+    // 🎧 play audio
+    setTimeout(() => {
+        audio.classList.remove("hidden");
+        audio.play();
+    }, 1000);
+
+    // 🎥 after audio (14s)
+    setTimeout(() => {
+        text.innerText = "Wait for it... 🎬";
+
+        audio.style.display = "none";
+        video1.classList.remove("hidden");
+        video1.play();
+    },86000);
+
+    // 🎥 after video1 (14 + 11 = 25s)
+    setTimeout(() => {
+        video1.style.display = "none";
+
+        video2.classList.remove("hidden");
+        video2.play();
+    }, 98000);
+
+    // 🎂 final text (14 + 11 + 14 = 39s)
+    setTimeout(() => {
+        video2.style.display = "none";
+        finalText.classList.remove("hidden");
+    }, 113000);
+}
+</script>
+</body>
+</html>

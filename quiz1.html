@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>quiz💝</title>
+        <style>
+            body{
+                border: 10px;
+                font-family: cursive;
+                background: linear-gradient(to left,plum,rgb(152, 152, 244));
+               text-align: left;
+               justify-content: safe;
+            }button{
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    background: plum;
+    box-shadow:2px 5px   5px rgb(188, 26, 188);
+    cursor:pointer;
+}
+        </style>
+        <script>
+            let questions=[
+            { question:"which song we three sing?",
+             options:["vennilavu ponninathiyum","ilakana kavithai","va vasuki"],
+             answer:"va vasuki"},
+             { question:"who didn't bring any stationary?",
+             options:["deepika","sruthika","kaviya"],
+             answer:"sruthika"
+                
+             },
+             { question:"who often get knocked by sangeetha sister?",
+             options:["deepika","sruthika","kaviya"],
+             answer:"deepika"
+                
+             },
+             { question:"who got slap from anuja sister?",
+             options:["deepika","sruthika","kaviya"],
+             answer:"kaviya"
+                
+             }];
+             function loadQuiz(){
+                let output="";
+                questions.forEach((q,index)=>{
+                    output+=`<h3>${index+1}.${q.question}</h3>`;
+                    q.options.forEach(opt=>{
+                        output+=`<input type="radio" name="q${index}" value="${opt}">${opt}<br>`;
+                    });
+                });
+                document.getElementById("quiz").innerHTML=output;
+             }
+             function submitQuiz(){
+                let score=0;
+                 questions.forEach((q,index)=>{
+                    let selected=document.querySelector(`input[name="q${index}"]:checked`);
+                    if(selected &&selected.value===q.answer){
+                        score++;
+                    }
+             });
+             if(score===questions.length){
+                window.location.href="final1.html";
+             }
+             else{
+                 document.getElementById("result").innerHTML="your score "+score+"<br>"+"oi buffalo🦬 answer all the questions corectly otherwise i will kill you 🤬";
+             }
+            }
+        </script>
+    </head>
+    <body onload="loadQuiz()">
+        <h2>answer this bufallo</h2>
+        <div id="quiz"></div>
+        <br><br>
+        <button onclick="submitQuiz()">submit</button>
+        <p id="result" align="center"></p>
+    </body>
+</html>
